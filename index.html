@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="lv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TicketFlow Pro</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="topbar">
+        <div>
+          <h1>Kanban tāfeles alternatīvā sistēma</h1>
+        </div>
+        <div class="topbar-actions">
+          <span id="userBadge" class="user-badge hidden"></span>
+          <button id="logoutBtn" class="btn btn-outline hidden">Izrakstīties</button>
+        </div>
+      </header>
+
+      <section id="authSection" class="panel">
+        <div class="auth-grid">
+          <div>
+            <h2>Reģistrācija</h2>
+            <form id="registerForm">
+              <label>
+                Vārds
+                <input type="text" id="regName" />
+              </label>
+              <label>
+                Epasts
+                <input type="email" id="regEmail" />
+              </label>
+              <label>
+                Parole
+                <input type="password" id="regPassword" />
+              </label>
+              <label>
+                Atkārtot paroli
+                <input type="password" id="regPassword2" />
+              </label>
+              <label>
+                Loma
+                <select id="regRole">
+                  <option value="user">User</option>
+                  <option value="admin">Admin</option>
+                </select>
+              </label>
+              <button type="submit" class="btn">Reģistrēties</button>
+              <p id="registerError" class="error hidden"></p>
+            </form>
+          </div>
+
+          <div>
+            <h2>Ielogošanās</h2>
+            <form id="loginForm">
+              <label>
+                Epasts
+                <input type="email" id="loginEmail" />
+              </label>
+              <label>
+                Parole
+                <input type="password" id="loginPassword" />
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="rememberMe" />
+                Atcerēties mani
+              </label>
+              <button type="submit" class="btn">Ielogoties</button>
+              <p id="loginError" class="error hidden"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="appSection" class="hidden">
+        <section class="panel">
+          <div class="section-head">
+            <h2>Tickets</h2>
+            <button id="openTicketModalBtn" class="btn btn-outline">+ Jauns ticket</button>
+          </div>
+
+          <div class="toolbar">
+            <input type="text" id="searchInput" placeholder="Meklēt..." />
+            <select id="statusFilter">
+              <option value="">Visi statusi</option>
+              <option value="Todo">Todo</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Done">Done</option>
+              <option value="Archived">Archived</option>
+            </select>
+            <select id="priorityFilter">
+              <option value="">Visas prioritātes</option>
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+            </select>
+            <select id="ownerFilter">
+              <option value="">Visi lietotāji</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="board">
+          <div class="column" data-status="Todo">
+            <h3>Todo</h3>
+            <div id="todoList" class="ticket-list"></div>
+          </div>
+          <div class="column" data-status="In Progress">
+            <h3>In Progress</h3>
+            <div id="progressList" class="ticket-list"></div>
+          </div>
+          <div class="column" data-status="Done">
+            <h3>Done</h3>
+            <div id="doneList" class="ticket-list"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div id="ticketModal" class="modal hidden">
+      <div class="modal-content">
+        <div class="section-head">
+          <h2 id="modalTitle">Jauns ticket</h2>
+          <button id="closeModalBtn" class="icon-btn" type="button">×</button>
+        </div>
+
+        <form id="ticketForm">
+          <label>
+            Nosaukums
+            <input type="text" id="ticketTitle" />
+          </label>
+          <label>
+            Apraksts
+            <textarea id="ticketDescription" rows="4"></textarea>
+          </label>
+          <label>
+            Prioritāte
+            <select id="ticketPriority">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+            </select>
+          </label>
+          <label>
+            Due date
+            <input type="date" id="ticketDueDate" />
+          </label>
+          <label>
+            Tags (komatatdalīti)
+            <input type="text" id="ticketTags" placeholder="bug, ui, urgent" />
+          </label>
+          <button type="submit" class="btn">Saglabāt</button>
+          <p id="ticketError" class="error hidden"></p>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
